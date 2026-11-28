@@ -31,4 +31,13 @@ describe('PostPager', () => {
 
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
+
+  it('top-aligns each row so a wrapped title stays beside its date', async () => {
+    await renderWithRouter(<PostPager prev={older} next={newer} />, '/posts/current');
+
+    for (const link of screen.getAllByRole('link')) {
+      expect(link).toHaveClass('items-start');
+      expect(link).not.toHaveClass('items-center');
+    }
+  });
 });

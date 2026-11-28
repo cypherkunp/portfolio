@@ -1,5 +1,6 @@
 import { Section } from '@repo/ui/components/layout/section';
 import { AppLink as Link } from '@repo/ui/lib/app-link';
+import { cn } from '@repo/ui/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
 
 import type { AdjacentPost, AdjacentPosts } from '@/lib/adjacent-posts';
@@ -30,7 +31,7 @@ function PagerRow({ direction, post }: { direction: 'prev' | 'next'; post: Adjac
     <Link
       href={`/posts/${post.slug}`}
       rel={direction}
-      className={`${catalogRowClassName} items-start`}
+      className={cn(catalogRowClassName, 'items-start')}
     >
       <span className="w-10 shrink-0 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
         {direction}
@@ -38,7 +39,7 @@ function PagerRow({ direction, post }: { direction: 'prev' | 'next'; post: Adjac
       <span className="shrink-0 text-sm leading-6 text-neutral-600 tabular-nums dark:text-neutral-400">
         {formatDate(post.publishedOn)}
       </span>
-      <span className={`min-w-0 ${catalogTitleClassName}`}>{post.title}</span>
+      <span className={cn('min-w-0', catalogTitleClassName)}>{post.title}</span>
       <ArrowUpRight className={catalogArrowClassName} />
     </Link>
   );
