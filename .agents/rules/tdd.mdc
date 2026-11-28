@@ -30,6 +30,8 @@ Test these public APIs. Do not reach into unexported helpers.
 | `getApp`, `getEnabledApps`, `getSitemapPaths`, `assertAppEnabled` | `@/lib/app-catalog` |
 | `BookmarkList`, `CollectionList` | bookmark catalog UI |
 | `InspirationGrid` | inspirations pinboard |
+| `getAdjacentPosts` | `@/lib/adjacent-posts` |
+| `PostPager` | end-of-post prev/next |
 | `Section` | `@repo/ui/components/layout/section` |
 | `RenderIf`, `CopyButton` | `@repo/ui/components/*` |
 | `usePackageAnalyzer` | analyzer hook |
