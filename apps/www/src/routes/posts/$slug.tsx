@@ -5,6 +5,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 
 import { postPageHead } from '@/lib/posts-page';
 import { serializeJsonLd } from '@/lib/seo';
+import { PostPager } from '@/components/post-pager';
 
 import { SiteShell } from '../-site-shell';
 import browserCollections from '../../../.source/browser';
@@ -39,6 +40,7 @@ function PostPage() {
       <PageContainer>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <Suspense fallback={<p>Loading...</p>}>{postBody.useContent(`${post.slug}.mdx`)}</Suspense>
+        <PostPager prev={post.prev} next={post.next} />
       </PageContainer>
     </SiteShell>
   );
