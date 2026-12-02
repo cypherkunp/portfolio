@@ -19,7 +19,6 @@ const ALL_ON = {
   'feature-app-inspirations': true,
   'feature-app-bookmarks': true,
   'feature-app-photos': true,
-  'feature-app-package-analyzer': true,
 };
 
 function setFlags(values: Record<string, boolean>) {
@@ -47,10 +46,6 @@ describe('getApp', () => {
   it('returns the Photos path and listing abbreviation', () => {
     expect(getApp('photos')).toEqual({ path: '/photos', abbreviation: 'PH' });
   });
-
-  it('returns the Package Analyzer path and listing abbreviation', () => {
-    expect(getApp('packageAnalyzer')).toEqual({ path: '/analyzer', abbreviation: 'PA' });
-  });
 });
 
 describe('getEnabledApps', () => {
@@ -60,7 +55,6 @@ describe('getEnabledApps', () => {
       'inspirations',
       'bookmarks',
       'photos',
-      'packageAnalyzer',
     ]);
   });
 
@@ -74,7 +68,6 @@ describe('getEnabledApps', () => {
     await expect(getEnabledApps()).resolves.toEqual([
       'inspirations',
       'bookmarks',
-      'packageAnalyzer',
     ]);
   });
 });
@@ -89,7 +82,6 @@ describe('getSitemapPaths', () => {
       '/inspirations',
       '/bookmarks',
       '/photos',
-      '/analyzer',
     ]);
   });
 
@@ -103,7 +95,6 @@ describe('getSitemapPaths', () => {
       '/music',
       '/bookmarks',
       '/photos',
-      '/analyzer',
     ]);
   });
 
@@ -113,7 +104,6 @@ describe('getSitemapPaths', () => {
       'feature-app-inspirations': false,
       'feature-app-bookmarks': false,
       'feature-app-photos': false,
-      'feature-app-package-analyzer': false,
     });
 
     await expect(getSitemapPaths()).resolves.toEqual(['/', '/about', '/posts']);

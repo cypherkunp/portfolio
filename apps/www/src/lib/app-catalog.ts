@@ -1,4 +1,4 @@
-const APP_IDS = ['musicPlayer', 'inspirations', 'bookmarks', 'photos', 'packageAnalyzer'] as const;
+const APP_IDS = ['musicPlayer', 'inspirations', 'bookmarks', 'photos'] as const;
 
 export type AppId = (typeof APP_IDS)[number];
 
@@ -26,11 +26,6 @@ const apps: Record<AppId, AppListing & { sitemap: boolean }> = {
   photos: {
     path: '/photos',
     abbreviation: 'PH',
-    sitemap: true,
-  },
-  packageAnalyzer: {
-    path: '/analyzer',
-    abbreviation: 'PA',
     sitemap: true,
   },
 };

@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as AboutRouteImport } from './routes/about';
-import { Route as AnalyzerRouteImport } from './routes/analyzer';
 import { Route as ConnectRouteImport } from './routes/connect';
 import { Route as ContactsRouteImport } from './routes/contacts';
 import { Route as ImageRouteImport } from './routes/image';
@@ -20,7 +19,6 @@ import { Route as MusicRouteImport } from './routes/music';
 import { Route as PhotosRouteImport } from './routes/photos';
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
-import { Route as ApiNpmRouteImport } from './routes/api/npm';
 import { Route as ApiOgRouteImport } from './routes/api/og';
 import { Route as BookmarksIndexRouteImport } from './routes/bookmarks/index';
 import { Route as BookmarksCollectionRouteImport } from './routes/bookmarks/$collection';
@@ -36,11 +34,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any);
-const AnalyzerRoute = AnalyzerRouteImport.update({
-  id: '/analyzer',
-  path: '/analyzer',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ConnectRoute = ConnectRouteImport.update({
@@ -83,11 +76,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any);
-const ApiNpmRoute = ApiNpmRouteImport.update({
-  id: '/api/npm',
-  path: '/api/npm',
-  getParentRoute: () => rootRouteImport,
-} as any);
 const ApiOgRoute = ApiOgRouteImport.update({
   id: '/api/og',
   path: '/api/og',
@@ -122,7 +110,6 @@ const DotwellKnownVercelFlagsRoute = DotwellKnownVercelFlagsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/about': typeof AboutRoute;
-  '/analyzer': typeof AnalyzerRoute;
   '/connect': typeof ConnectRoute;
   '/contacts': typeof ContactsRoute;
   '/image': typeof ImageRoute;
@@ -131,7 +118,6 @@ export interface FileRoutesByFullPath {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/npm': typeof ApiNpmRoute;
   '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
@@ -142,7 +128,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/about': typeof AboutRoute;
-  '/analyzer': typeof AnalyzerRoute;
   '/connect': typeof ConnectRoute;
   '/contacts': typeof ContactsRoute;
   '/image': typeof ImageRoute;
@@ -151,7 +136,6 @@ export interface FileRoutesByTo {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/npm': typeof ApiNpmRoute;
   '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
@@ -163,7 +147,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/about': typeof AboutRoute;
-  '/analyzer': typeof AnalyzerRoute;
   '/connect': typeof ConnectRoute;
   '/contacts': typeof ContactsRoute;
   '/image': typeof ImageRoute;
@@ -172,7 +155,6 @@ export interface FileRoutesById {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/npm': typeof ApiNpmRoute;
   '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
@@ -185,7 +167,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/analyzer'
     | '/connect'
     | '/contacts'
     | '/image'
@@ -194,7 +175,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/npm'
     | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
@@ -205,7 +185,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/analyzer'
     | '/connect'
     | '/contacts'
     | '/image'
@@ -214,7 +193,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/npm'
     | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
@@ -225,7 +203,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/analyzer'
     | '/connect'
     | '/contacts'
     | '/image'
@@ -234,7 +211,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/npm'
     | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
@@ -246,7 +222,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   AboutRoute: typeof AboutRoute;
-  AnalyzerRoute: typeof AnalyzerRoute;
   ConnectRoute: typeof ConnectRoute;
   ContactsRoute: typeof ContactsRoute;
   ImageRoute: typeof ImageRoute;
@@ -255,7 +230,6 @@ export interface RootRouteChildren {
   PhotosRoute: typeof PhotosRoute;
   RobotsDottxtRoute: typeof RobotsDottxtRoute;
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
-  ApiNpmRoute: typeof ApiNpmRoute;
   ApiOgRoute: typeof ApiOgRoute;
   BookmarksCollectionRoute: typeof BookmarksCollectionRoute;
   PostsSlugRoute: typeof PostsSlugRoute;
@@ -278,13 +252,6 @@ declare module '@tanstack/react-router' {
       path: '/about';
       fullPath: '/about';
       preLoaderRoute: typeof AboutRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/analyzer': {
-      id: '/analyzer';
-      path: '/analyzer';
-      fullPath: '/analyzer';
-      preLoaderRoute: typeof AnalyzerRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/connect': {
@@ -343,13 +310,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/api/npm': {
-      id: '/api/npm';
-      path: '/api/npm';
-      fullPath: '/api/npm';
-      preLoaderRoute: typeof ApiNpmRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
     '/api/og': {
       id: '/api/og';
       path: '/api/og';
@@ -398,7 +358,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AnalyzerRoute: AnalyzerRoute,
   ConnectRoute: ConnectRoute,
   ContactsRoute: ContactsRoute,
   ImageRoute: ImageRoute,
@@ -407,7 +366,6 @@ const rootRouteChildren: RootRouteChildren = {
   PhotosRoute: PhotosRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ApiNpmRoute: ApiNpmRoute,
   ApiOgRoute: ApiOgRoute,
   BookmarksCollectionRoute: BookmarksCollectionRoute,
   PostsSlugRoute: PostsSlugRoute,

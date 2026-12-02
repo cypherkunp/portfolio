@@ -3,7 +3,6 @@ import {
   featureAppBookmarks,
   featureAppInspirations,
   featureAppMusic,
-  featureAppPackageAnalyzer,
   featureAppPhotos,
 } from '@/flags';
 
@@ -14,7 +13,6 @@ const flags: Record<AppId, () => Promise<boolean>> = {
   inspirations: featureAppInspirations,
   bookmarks: featureAppBookmarks,
   photos: featureAppPhotos,
-  packageAnalyzer: featureAppPackageAnalyzer,
 };
 
 async function readAppFlags(): Promise<Record<AppId, boolean>> {

@@ -27,7 +27,6 @@ const ALL_ON = {
   'feature-app-inspirations': true,
   'feature-app-bookmarks': true,
   'feature-app-photos': true,
-  'feature-app-package-analyzer': true,
 };
 
 beforeEach(() => {
@@ -43,7 +42,6 @@ describe('flagsDiscovery', () => {
       'feature-app-bookmarks',
       'feature-app-inspirations',
       'feature-app-music',
-      'feature-app-package-analyzer',
       'feature-app-photos',
       'feature-apps-support',
     ]);

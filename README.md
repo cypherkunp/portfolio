@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site: landing page, MDX blog, music player, photo gallery, print-friendly CV, and a package dependency analyzer. Deployed on Vercel.
+Personal site: landing page, MDX blog, music player, photo gallery, and print-friendly CV. Deployed on Vercel.
 
 ## Architecture
 
@@ -24,7 +24,6 @@ TanStack Start, React 19, TypeScript, Tailwind CSS 4, ESLint 9 (flat config), Pr
 - **Content**: MDX posts under `apps/www/src/content/posts`, dynamic `[slug]` routes.
 - **Sections**: About, music, photos; optional homepage apps block behind `FEATURE_APPS_SUPPORT`.
 - **UX**: Dark-first theming, responsive layout, Vercel Analytics and Speed Insights.
-- **Analyzer** (`/analyzer`): upload a `package.json`, pull metadata from the npm registry, compare versions.
 - **Tooling**: Unlighthouse target for `www`.
 
 ## Development

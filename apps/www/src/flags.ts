@@ -43,11 +43,6 @@ export const featureAppPhotos = createAppFlag(
   'Controls access to the Photos app (/photos)',
 );
 
-export const featureAppPackageAnalyzer = createAppFlag(
-  'feature-app-package-analyzer',
-  'Controls access to the Package Analyzer app (/analyzer)',
-);
-
 /** Flag definitions for the Vercel Flags discovery endpoint. */
 export const vercelFlags = {
   featureAppsSupport,
@@ -55,5 +50,4 @@ export const vercelFlags = {
   featureAppInspirations,
   featureAppBookmarks,
   featureAppPhotos,
-  featureAppPackageAnalyzer,
 };
