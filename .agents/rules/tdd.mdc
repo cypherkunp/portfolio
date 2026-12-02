@@ -32,6 +32,7 @@ Test these public APIs. Do not reach into unexported helpers.
 | `InspirationGrid` | inspirations pinboard |
 | `getAdjacentPosts` | `@/lib/adjacent-posts` |
 | `PostPager` | end-of-post prev/next |
+| `getReadingPosition`, `getSectionFills` | `@/lib/reading-progress` (post reading rail) |
 | `Section` | `@repo/ui/components/layout/section` |
 | `RenderIf`, `CopyButton` | `@repo/ui/components/*` |
 | `usePackageAnalyzer` | analyzer hook |
