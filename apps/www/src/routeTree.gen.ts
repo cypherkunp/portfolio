@@ -19,7 +19,6 @@ import { Route as MusicRouteImport } from './routes/music';
 import { Route as PhotosRouteImport } from './routes/photos';
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
-import { Route as ApiOgRouteImport } from './routes/api/og';
 import { Route as BookmarksIndexRouteImport } from './routes/bookmarks/index';
 import { Route as BookmarksCollectionRouteImport } from './routes/bookmarks/$collection';
 import { Route as PostsIndexRouteImport } from './routes/posts/index';
@@ -76,11 +75,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any);
-const ApiOgRoute = ApiOgRouteImport.update({
-  id: '/api/og',
-  path: '/api/og',
-  getParentRoute: () => rootRouteImport,
-} as any);
 const BookmarksIndexRoute = BookmarksIndexRouteImport.update({
   id: '/bookmarks/',
   path: '/bookmarks/',
@@ -118,7 +112,6 @@ export interface FileRoutesByFullPath {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
   '/bookmarks/': typeof BookmarksIndexRoute;
@@ -136,7 +129,6 @@ export interface FileRoutesByTo {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
   '/bookmarks': typeof BookmarksIndexRoute;
@@ -155,7 +147,6 @@ export interface FileRoutesById {
   '/photos': typeof PhotosRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/api/og': typeof ApiOgRoute;
   '/bookmarks/$collection': typeof BookmarksCollectionRoute;
   '/posts/$slug': typeof PostsSlugRoute;
   '/bookmarks/': typeof BookmarksIndexRoute;
@@ -175,7 +166,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
     | '/bookmarks/'
@@ -193,7 +183,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
     | '/bookmarks'
@@ -211,7 +200,6 @@ export interface FileRouteTypes {
     | '/photos'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/api/og'
     | '/bookmarks/$collection'
     | '/posts/$slug'
     | '/bookmarks/'
@@ -230,7 +218,6 @@ export interface RootRouteChildren {
   PhotosRoute: typeof PhotosRoute;
   RobotsDottxtRoute: typeof RobotsDottxtRoute;
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
-  ApiOgRoute: typeof ApiOgRoute;
   BookmarksCollectionRoute: typeof BookmarksCollectionRoute;
   PostsSlugRoute: typeof PostsSlugRoute;
   BookmarksIndexRoute: typeof BookmarksIndexRoute;
@@ -310,13 +297,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/api/og': {
-      id: '/api/og';
-      path: '/api/og';
-      fullPath: '/api/og';
-      preLoaderRoute: typeof ApiOgRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
     '/bookmarks/': {
       id: '/bookmarks/';
       path: '/bookmarks';
@@ -366,7 +346,6 @@ const rootRouteChildren: RootRouteChildren = {
   PhotosRoute: PhotosRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ApiOgRoute: ApiOgRoute,
   BookmarksCollectionRoute: BookmarksCollectionRoute,
   PostsSlugRoute: PostsSlugRoute,
   BookmarksIndexRoute: BookmarksIndexRoute,

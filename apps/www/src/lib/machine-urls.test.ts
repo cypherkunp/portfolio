@@ -1,9 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   flagsDiscovery,
   legacyRedirect,
-  ogProxy,
   robotsDocument,
   securityHeaders,
   sitemapDocument,
@@ -63,82 +62,6 @@ describe('sitemapDocument', () => {
     expect(xml).toContain('<loc>https://www.devvrat.cc/posts/hello-world</loc>');
     expect(xml).toContain('<lastmod>2025-01-01</lastmod>');
     expect(xml).not.toContain('https://www.devvrat.cc/music');
-  });
-});
-
-describe('ogProxy', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it('returns 400 when the url query param is missing', async () => {
-    await expect(ogProxy(null)).resolves.toEqual({
-      status: 400,
-      body: { error: 'Missing `url` query param.' },
-      cacheControl: null,
-    });
-    await expect(ogProxy('')).resolves.toEqual({
-      status: 400,
-      body: { error: 'Missing `url` query param.' },
-      cacheControl: null,
-    });
-  });
-
-  it('returns 400 when the url cannot be parsed', async () => {
-    await expect(ogProxy('not a url')).resolves.toEqual({
-      status: 400,
-      body: { error: 'Invalid URL.' },
-      cacheControl: null,
-    });
-  });
-
-  it('returns 400 when the url is not http(s)', async () => {
-    await expect(ogProxy('ftp://example.com/file')).resolves.toEqual({
-      status: 400,
-      body: { error: 'Only http(s) URLs are allowed.' },
-      cacheControl: null,
-    });
-  });
-
-  it('returns 502 when Open Graph data cannot be fetched', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 404 })));
-
-    await expect(ogProxy('https://example.com/missing')).resolves.toEqual({
-      status: 502,
-      body: { error: 'Could not fetch OG data.' },
-      cacheControl: null,
-    });
-  });
-
-  it('returns Open Graph data and a public cache header for an https url', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        new Response(
-          `<html><head>
-            <title>Fallback</title>
-            <meta property="og:title" content="OG Title" />
-            <meta property="og:description" content="Desc &amp; more" />
-            <meta property="og:image" content="/cover.png" />
-            <meta property="og:site_name" content="Example" />
-            <link rel="icon" href="/favicon.ico" />
-          </head></html>`,
-          { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } },
-        ),
-      ),
-    );
-
-    await expect(ogProxy('https://example.com/post')).resolves.toEqual({
-      status: 200,
-      body: {
-        title: 'OG Title',
-        description: 'Desc & more',
-        image: 'https://example.com/cover.png',
-        siteName: 'Example',
-        favicon: 'https://example.com/favicon.ico',
-      },
-      cacheControl: 'public, s-maxage=86400, stale-while-revalidate=604800',
-    });
   });
 });
 

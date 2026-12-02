@@ -6,7 +6,6 @@ import type { KeyedFlagDefinitionType } from '@/lib/flag';
 import { PORTFOLIO_BASE_URL } from '@/config/site-data';
 import { getSitemapPaths } from '@/lib/app-flags';
 import { getCollections } from '@/lib/bookmarks';
-import { fetchOg, type OgData } from '@/lib/og';
 import { getBlogPosts } from '@/lib/post.utils';
 import { buildSitemapEntries, type SitemapEntry } from '@/lib/seo';
 
@@ -29,47 +28,6 @@ function sitemapXml(entries: SitemapEntry[]) {
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-}
-
-export interface OgProxyResult {
-  status: number;
-  body: { error: string } | OgData;
-  cacheControl: string | null;
-}
-
-export async function ogProxy(url: string | null): Promise<OgProxyResult> {
-  if (!url) {
-    return {
-      status: 400,
-      body: { error: 'Missing `url` query param.' },
-      cacheControl: null,
-    };
-  }
-
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    return { status: 400, body: { error: 'Invalid URL.' }, cacheControl: null };
-  }
-  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    return {
-      status: 400,
-      body: { error: 'Only http(s) URLs are allowed.' },
-      cacheControl: null,
-    };
-  }
-
-  const og = await fetchOg(parsed.toString());
-  if (!og) {
-    return { status: 502, body: { error: 'Could not fetch OG data.' }, cacheControl: null };
-  }
-
-  return {
-    status: 200,
-    body: og,
-    cacheControl: 'public, s-maxage=86400, stale-while-revalidate=604800',
-  };
 }
 
 export interface SecurityHeader {

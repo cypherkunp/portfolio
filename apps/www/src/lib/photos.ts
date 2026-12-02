@@ -1,15 +1,14 @@
 import 'server-only';
 
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseExif } from 'exifr';
-import { cache } from 'react';
 import sharp from 'sharp';
 
 import type { Photo } from '@/lib/photo';
 
 /**
- * Drop images in `public/photos`. The grid reads the folder on each request.
+ * Drop images in `public/photos`. Production reads the folder once per server instance.
  *
  * Metadata, first hit wins:
  *   1. Embedded JPEG tags (EXIF / IPTC / XMP)
@@ -127,8 +126,8 @@ function firstDate(...values: unknown[]) {
 
 async function readEmbeddedMeta(filePath: string): Promise<EmbeddedMeta> {
   try {
-    const bytes = await readFile(filePath);
-    const tags = await parseExif(bytes, {
+    // A path lets exifr read only the header chunks, not the whole file.
+    const tags = await parseExif(filePath, {
       gps: true,
       iptc: true,
       xmp: true,
@@ -165,10 +164,10 @@ async function readEmbeddedMeta(filePath: string): Promise<EmbeddedMeta> {
   }
 }
 
-async function readPhotoFolder(): Promise<Photo[]> {
+export async function readPhotoFolder(dir = PHOTOS_DIR): Promise<Photo[]> {
   let entries: string[];
   try {
-    entries = await readdir(PHOTOS_DIR);
+    entries = await readdir(dir);
   } catch {
     return [];
   }
@@ -179,12 +178,18 @@ async function readPhotoFolder(): Promise<Photo[]> {
       if (!PHOTO_EXTENSIONS.has(ext)) return null;
       if (filename.startsWith('.')) return null;
 
-      const filePath = path.join(PHOTOS_DIR, filename);
-      const [fileStat, metadata, embedded] = await Promise.all([
-        stat(filePath),
-        sharp(filePath).metadata(),
-        readEmbeddedMeta(filePath),
-      ]);
+      const filePath = path.join(dir, filename);
+      let fileStat, metadata, embedded;
+      try {
+        [fileStat, metadata, embedded] = await Promise.all([
+          stat(filePath),
+          sharp(filePath).metadata(),
+          readEmbeddedMeta(filePath),
+        ]);
+      } catch {
+        // One unreadable or corrupt file must not take down the whole grid.
+        return null;
+      }
 
       if (!fileStat.isFile()) return null;
 
@@ -212,4 +217,10 @@ async function readPhotoFolder(): Promise<Photo[]> {
 
 export type { Photo };
 
-export const getPhotos = cache(readPhotoFolder);
+let photos: Promise<Photo[]> | undefined;
+
+/** Memoized in production; dev re-reads so newly dropped photos show up. */
+export function getPhotos(): Promise<Photo[]> {
+  if (process.env.NODE_ENV !== 'production') return readPhotoFolder();
+  return (photos ??= readPhotoFolder());
+}

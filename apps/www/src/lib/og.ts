@@ -79,18 +79,16 @@ function pickFavicon(html: string, base: string): string | null {
 }
 
 export interface FetchOgOptions {
-  /** Skip Next's data cache; use only on the build script. */
-  force?: boolean;
   timeoutMs?: number;
 }
 
 export async function fetchOg(url: string, opts: FetchOgOptions = {}): Promise<OgData | null> {
-  const { force = false, timeoutMs = 8000 } = opts;
+  const { timeoutMs = 8000 } = opts;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const init: RequestInit = {
+    const res = await fetch(url, {
       headers: {
         'User-Agent': UA,
         Accept: 'text/html,application/xhtml+xml',
@@ -98,10 +96,7 @@ export async function fetchOg(url: string, opts: FetchOgOptions = {}): Promise<O
       },
       redirect: 'follow',
       signal: controller.signal,
-    };
-    if (force) init.cache = 'no-store';
-
-    const res = await fetch(url, init);
+    });
     if (!res.ok) return null;
     const ct = res.headers.get('content-type') ?? '';
     if (!ct.includes('html')) return null;

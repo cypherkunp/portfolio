@@ -30,7 +30,7 @@ async function main() {
     process.exit(1);
   }
 
-  const result = await fillSnapshots(config, url => fetchOg(url, { force: true }), { force });
+  const result = await fillSnapshots(config, url => fetchOg(url), { force });
 
   await fs.writeFile(
     CONFIG_FILE,
