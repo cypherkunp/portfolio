@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import { cn } from '@repo/ui/lib/utils';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -40,6 +41,11 @@ function fullLoader({ src, width }: ImageLoaderProps) {
   return optimizedSrc(src, clampedWidth(FULL_WIDTHS, width));
 }
 
+// `Image` asks the loader for its max width, so the lightbox always gets the largest rendition; preload that same URL.
+function fullSrc(src: string) {
+  return optimizedSrc(src, Math.max(...FULL_WIDTHS));
+}
+
 function scaledHeight(photo: Photo, width: number) {
   return Math.max(1, Math.round((width * photo.height) / Math.max(photo.width, 1)));
 }
@@ -77,6 +83,15 @@ export function PhotoGrid({ photos }: PhotoGridProps) {
   const prev = useCallback(() => {
     setSelectedIndex(i => (i === null ? i : (i - 1 + total) % total));
   }, [total]);
+
+  // Warm the next two full renditions so swiping forward on slow mobile networks shows them at once.
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    for (const step of [1, 2]) {
+      const photo = photos[(selectedIndex + step) % total];
+      if (photo) preload(fullSrc(photo.src), { as: 'image' });
+    }
+  }, [selectedIndex, photos, total]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -231,6 +246,10 @@ export function PhotoGrid({ photos }: PhotoGridProps) {
               width={FULL_WIDTH}
               height={scaledHeight(selected, FULL_WIDTH)}
               priority
+              // A preloaded image can be complete before React attaches `onLoad`.
+              ref={node => {
+                if (node?.complete && node.naturalWidth > 0) setFullLoadedId(selected.id);
+              }}
               className={cn(
                 'absolute max-h-full max-w-full object-contain transition-opacity duration-200',
                 fullLoadedId === selected.id ? 'opacity-100' : 'opacity-0',

@@ -72,4 +72,22 @@ describe('PhotoGrid', () => {
       expect(imageUrl(img)).not.toMatch(/w=(1080|1200|1920|2048|3840)/);
     }
   });
+
+  it('preloads the next two full renditions, wrapping past the end', async () => {
+    const user = userEvent.setup();
+    render(<PhotoGrid photos={photos} />);
+
+    await user.click(screen.getByRole('button', { name: 'Open photo: Alt 29' }));
+
+    const opened = screen.getAllByRole('img').find(img => imageUrl(img).includes('w=1920'))!;
+    const preloaded = [...document.head.querySelectorAll('link[rel="preload"][as="image"]')].map(
+      link => link.getAttribute('href'),
+    );
+    expect(preloaded).toEqual(
+      expect.arrayContaining([
+        opened.getAttribute('src')!.replace('29.jpg', '30.jpg'),
+        opened.getAttribute('src')!.replace('29.jpg', '1.jpg'),
+      ]),
+    );
+  });
 });
