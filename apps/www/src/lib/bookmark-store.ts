@@ -67,7 +67,9 @@ function asBookmark(raw: string | BookmarkInput): MutableBookmark {
   return { url: raw.url, title: raw.title, image: raw.image };
 }
 
-function hasTitle(bookmark: MutableBookmark): bookmark is MutableBookmark & { title: string } {
+export function hasTitle(
+  bookmark: MutableBookmark,
+): bookmark is MutableBookmark & { title: string } {
   return typeof bookmark.title === 'string' && bookmark.title.trim().length > 0;
 }
 
@@ -94,16 +96,20 @@ function toWrittenBookmark(bookmark: MutableBookmark): BookmarkInput {
   return out;
 }
 
-function serializeCollection(collection: CollectionInput, bookmarks: BookmarkInput[]) {
+/** Written key order: id, name, description, chromeGuid?, bookmarks. */
+export function serializeCollection(
+  collection: CollectionInput,
+  bookmarks: Array<string | BookmarkInput>,
+): CollectionInput {
   const out: CollectionInput = {
     id: collection.id,
     name: collection.name,
     description: collection.description ?? '',
-    bookmarks,
   };
   if (typeof collection.chromeGuid === 'string' && collection.chromeGuid.length > 0) {
     out.chromeGuid = collection.chromeGuid;
   }
+  out.bookmarks = bookmarks;
   return out;
 }
 

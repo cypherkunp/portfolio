@@ -227,32 +227,6 @@
         }
       ]
     },
-    "clientBlock": {
-      "title": "Clients",
-      "description": "",
-      "list": [
-        {
-          "name": "Unilever",
-          "url": "https://www.unilever.com/"
-        },
-        {
-          "name": "PTC Inc",
-          "url": "https://www.ptc.com/"
-        },
-        {
-          "name": "Lloyds Bank",
-          "url": "https://www.lloydsbank.com/"
-        },
-        {
-          "name": "Publicis Sapient",
-          "url": "https://publicissapient.com"
-        },
-        {
-          "name": "DGDA",
-          "url": "https://www.dgda.gov.sa/"
-        }
-      ]
-    },
     "faqBlock": {
       "title": "FAQs",
       "description": "Common questions about my experience, availability, and how to get in touch.",

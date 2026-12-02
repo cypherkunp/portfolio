@@ -26,17 +26,8 @@ export function getBlogPosts() {
       image: data.image,
     };
 
-    return {
-      metadata,
-      slug,
-      content: '', // Content is now accessed via page.data.body in MDX components
-    };
+    return { metadata, slug };
   });
-}
-
-export function getAllTags() {
-  const tags = Array.from(new Set(getBlogPosts().flatMap(post => post.metadata.tags)));
-  return tags.sort((a: string, b: string) => a.localeCompare(b));
 }
 
 export function getTimeSortedPosts() {

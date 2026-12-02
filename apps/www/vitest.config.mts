@@ -2,7 +2,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import mdx from 'fumadocs-mdx/vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 
 import * as sourceConfig from './source.config.ts';
@@ -17,10 +16,10 @@ export default defineConfig(async () => ({
   plugins: [
     // Vitest must not rewrite apps/www/.source. That directory is the app's fumadocs output.
     await mdx(sourceConfig, { outDir: 'node_modules/.cache/fumadocs-vitest' }),
-    tsconfigPaths(),
     react(),
   ],
   resolve: {
+    tsconfigPaths: true,
     alias: [
       exact('next-intl/server', path.join(root, 'src/shims/next-intl-server.ts')),
       exact('next-intl', path.join(root, 'src/shims/next-intl.tsx')),

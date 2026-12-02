@@ -1,5 +1,5 @@
-import { hostnameOf } from '../../src/lib/bookmark-store.ts';
-import { BOOKMARKS_SCHEMA, serializeCollection } from './bookmarks-schema.mjs';
+import { hasTitle, hostnameOf, serializeCollection } from '../../src/lib/bookmark-store.ts';
+import { BOOKMARKS_SCHEMA } from './bookmarks-schema.mjs';
 
 const LIST_CAP = 8;
 const ROOT_KEYS = ['bookmark_bar', 'other', 'synced'];
@@ -12,10 +12,6 @@ export function collectionIdFromTitle(title) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'collection'
   );
-}
-
-export function hasTitle(bookmark) {
-  return typeof bookmark.title === 'string' && bookmark.title.trim().length > 0;
 }
 
 function flatten(node, out, seen) {
@@ -168,6 +164,6 @@ export function applyPlans(config, plans) {
 
   return {
     $schema: BOOKMARKS_SCHEMA,
-    collections: collections.map(serializeCollection),
+    collections: collections.map(c => serializeCollection(c, c.bookmarks ?? [])),
   };
 }

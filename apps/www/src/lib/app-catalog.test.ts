@@ -1,8 +1,7 @@
-import { isNotFound } from '@tanstack/react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getApp } from '@/lib/app-catalog';
-import { assertAppEnabled, getEnabledApps, getSitemapPaths, isAppEnabled } from '@/lib/app-flags';
+import { getEnabledApps, getSitemapPaths, isAppEnabled } from '@/lib/app-flags';
 
 const flagValues: Record<string, boolean> = {};
 
@@ -118,16 +117,5 @@ describe('isAppEnabled', () => {
 
   it('is true when the Music catalog flag is on', async () => {
     await expect(isAppEnabled('musicPlayer')).resolves.toBe(true);
-  });
-});
-
-describe('assertAppEnabled', () => {
-  it('allows an app whose catalog flag is on', async () => {
-    await expect(assertAppEnabled('musicPlayer')).resolves.toBeUndefined();
-  });
-
-  it('404s when the catalog flag is off', async () => {
-    setFlags({ ...ALL_ON, 'feature-app-music': false });
-    await expect(assertAppEnabled('musicPlayer')).rejects.toSatisfy(isNotFound);
   });
 });

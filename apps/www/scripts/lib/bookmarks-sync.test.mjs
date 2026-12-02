@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { serializeCollection } from './bookmarks-schema.mjs';
+import { serializeCollection } from '../../src/lib/bookmark-store.ts';
 import {
   applyPlans,
   classifyBookmarks,
@@ -241,31 +241,34 @@ describe('formatDiff', () => {
 });
 
 describe('serializeCollection', () => {
-  it('round-trips chromeGuid and omits it when absent', () => {
-    assert.deepEqual(
-      serializeCollection({
-        id: 'reading-list',
-        name: 'Reading List',
-        description: 'Keepers',
-        chromeGuid: 'reading-guid',
-        bookmarks: [{ url: 'https://example.com/a' }],
-      }),
+  it('round-trips chromeGuid in written key order and omits it when absent', () => {
+    const bookmarks = [{ url: 'https://example.com/a' }];
+    const written = serializeCollection(
       {
         id: 'reading-list',
         name: 'Reading List',
         description: 'Keepers',
         chromeGuid: 'reading-guid',
-        bookmarks: [{ url: 'https://example.com/a' }],
       },
+      bookmarks,
     );
+    assert.deepEqual(written, {
+      id: 'reading-list',
+      name: 'Reading List',
+      description: 'Keepers',
+      chromeGuid: 'reading-guid',
+      bookmarks,
+    });
+    assert.deepEqual(Object.keys(written), [
+      'id',
+      'name',
+      'description',
+      'chromeGuid',
+      'bookmarks',
+    ]);
     assert.equal(
       Object.hasOwn(
-        serializeCollection({
-          id: 'london-spots',
-          name: 'Places',
-          description: '',
-          bookmarks: [],
-        }),
+        serializeCollection({ id: 'london-spots', name: 'Places', description: '' }, []),
         'chromeGuid',
       ),
       false,

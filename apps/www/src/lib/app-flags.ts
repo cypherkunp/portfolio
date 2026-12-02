@@ -1,4 +1,3 @@
-import { notFound } from '@tanstack/react-router';
 import {
   featureAppBookmarks,
   featureAppInspirations,
@@ -27,10 +26,6 @@ export async function getEnabledApps(): Promise<AppId[]> {
 
 export async function isAppEnabled(id: AppId): Promise<boolean> {
   return flags[id]();
-}
-
-export async function assertAppEnabled(id: AppId): Promise<void> {
-  if (!(await isAppEnabled(id))) throw notFound();
 }
 
 export async function getSitemapPaths(): Promise<string[]> {
