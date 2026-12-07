@@ -12,6 +12,7 @@ export function BookmarkThumb({ src }: BookmarkThumbProps) {
   if (failed) return null;
 
   return (
+    // eslint-disable-next-line no-restricted-syntax -- third-party favicon; hides itself on error
     <img
       src={src}
       alt=""

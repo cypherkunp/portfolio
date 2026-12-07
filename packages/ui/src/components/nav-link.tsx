@@ -5,10 +5,10 @@ import { useRouterState } from '@tanstack/react-router';
 import { AppLink } from '../lib/app-link';
 import { cn } from '../lib/utils';
 
-type NavLinkProps = {
+interface NavLinkProps {
   href: string;
   text: string;
-};
+}
 
 export default function NavLink({ href, text }: NavLinkProps) {
   const pathname = useRouterState({ select: state => state.location.pathname });

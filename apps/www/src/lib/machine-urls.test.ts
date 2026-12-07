@@ -10,6 +10,7 @@ import {
 
 const flagValues: Record<string, boolean> = {};
 
+// eslint-disable-next-line no-restricted-syntax -- @/lib/flag wraps the flags SDK boundary
 vi.mock('@/lib/flag', () => ({
   flag: (opts: { key: string }) => Object.assign(async () => flagValues[opts.key] ?? false, opts),
 }));

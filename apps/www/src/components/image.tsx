@@ -47,6 +47,7 @@ export default function Image({
     : undefined;
 
   return (
+    // eslint-disable-next-line no-restricted-syntax -- this is the Image component
     <img
       ref={ref}
       src={url}

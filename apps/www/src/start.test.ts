@@ -2,17 +2,18 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { startInstance } from './start';
 
+// eslint-disable-next-line no-restricted-syntax -- isolates the CSRF middleware from header config
 vi.mock('@/lib/machine-urls', () => ({
   securityHeaders: () => [],
 }));
 
 const csrfSymbol = Symbol.for('tanstack-start:csrf-middleware');
 
-type CsrfCtx = {
+interface CsrfCtx {
   handlerType: 'serverFn' | 'router';
   request: Request;
   next: () => Promise<{ continued: true }>;
-};
+}
 
 function csrfServer() {
   const options = startInstance.getOptions();

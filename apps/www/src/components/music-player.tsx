@@ -276,6 +276,7 @@ export default function MusicPlayer() {
             onClick={() => setIsRepeat(!isRepeat)}
             className={cn(
               'size-11 text-neutral-500 hover:bg-neutral-800/60 hover:text-neutral-100',
+              // eslint-disable-next-line no-restricted-syntax -- active toggle stays yellow on hover
               isRepeat && 'text-yellow-400 hover:text-yellow-400',
             )}
             aria-label="Repeat"
@@ -289,6 +290,7 @@ export default function MusicPlayer() {
             onClick={() => setIsShuffle(!isShuffle)}
             className={cn(
               'size-11 text-neutral-500 hover:bg-neutral-800/60 hover:text-neutral-100',
+              // eslint-disable-next-line no-restricted-syntax -- active toggle stays yellow on hover
               isShuffle && 'text-yellow-400 hover:text-yellow-400',
             )}
             aria-label="Shuffle"
