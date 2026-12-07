@@ -13,7 +13,7 @@ Turborepo monorepo with PNPM workspaces:
 | `packages/utils` | Shared utilities |
 | `tools/unlighthouse` | Lighthouse CI config |
 
-The app favors React Server Components, `next-intl` for copy, and a small client surface where the browser APIs need it.
+Copy lives in `apps/www/messages/en.json`, read through a small `next-intl`-shaped shim in `apps/www/src/shims`.
 
 ## Stack
 

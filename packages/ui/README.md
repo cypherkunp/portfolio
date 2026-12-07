@@ -4,17 +4,7 @@ The design system for every workspace app: shadcn/Aceternity primitives, generic
 
 ## Imports
 
-Subpath imports only. There is no barrel.
-
-```ts
-import { Button } from '@repo/ui/components/button';
-import { Section } from '@repo/ui/components/layout/section';
-import { useIsMobile } from '@repo/ui/hooks/use-mobile';
-import { geistMono } from '@repo/ui/lib/fonts';
-import { cn } from '@repo/ui/lib/utils';
-```
-
-Inside the package, never use `@/`: it resolves against the consuming app. Use relative imports, or `@repo/ui/...` self-imports (what `pnpm ui:add` writes).
+Subpath imports only, for example `@repo/ui/components/button`. ESLint rejects the bare package and `@/` inside it.
 
 ## New workspace app
 
