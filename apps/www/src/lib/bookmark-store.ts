@@ -48,11 +48,11 @@ export interface FillSnapshotsResult {
   missingImage: SnapshotGap[];
 }
 
-type MutableBookmark = {
+interface MutableBookmark {
   url: string;
   title?: string;
   image?: string | null;
-};
+}
 
 export function hostnameOf(url: string): string {
   try {

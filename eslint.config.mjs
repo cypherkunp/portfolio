@@ -3,6 +3,60 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
+const nextImports = {
+  paths: [
+    {
+      name: 'next',
+      message:
+        'Use AppLink from @repo/ui/lib/app-link, Image from @/components/image, and @tanstack/react-router. Flags come from @/lib/flag.',
+    },
+    { name: 'flags/next', message: 'Declare flags with @/lib/flag.' },
+  ],
+  patterns: [
+    {
+      group: ['next/*'],
+      message:
+        'Use AppLink from @repo/ui/lib/app-link, Image from @/components/image, and @tanstack/react-router. Flags come from @/lib/flag.',
+    },
+  ],
+};
+
+const noEnum = {
+  selector: 'TSEnumDeclaration',
+  message: 'Use an `as const` object or a union instead of an enum.',
+};
+
+// House design rules a regex can see in a className string.
+const bannedClass =
+  /(^|\s)(hover:text-yellow-\S+|tracking-\[0\.1\d*em\]|backdrop-blur\S*|bg-gradient-\S+|bg-linear-\S+|font-serif|font-sans|rounded-[23]xl)(\s|$)/;
+const appDesign = [
+  noEnum,
+  {
+    selector: 'JSXOpeningElement[name.name="table"]',
+    message:
+      'Catalogs are list rows, not tables. Copy the row in apps/www/src/components/apps-block.tsx.',
+  },
+  {
+    selector: `JSXAttribute[name.name="className"] Literal[value=${bannedClass}]`,
+    message:
+      'Off-brand class: hover is underline not yellow text, no uppercase tracked labels, glass, gradients, second font, or large radius.',
+  },
+  {
+    selector: `JSXAttribute[name.name="className"] TemplateElement[value.raw=${bannedClass}]`,
+    message:
+      'Off-brand class: hover is underline not yellow text, no uppercase tracked labels, glass, gradients, second font, or large radius.',
+  },
+  {
+    selector: 'JSXOpeningElement[name.name="img"]',
+    message: 'Use Image from @/components/image.',
+  },
+  {
+    selector:
+      'JSXOpeningElement[name.name="a"] > JSXAttribute[name.name="href"] > Literal[value=/^\\//]',
+    message: 'An in-app path uses AppLink from @repo/ui/lib/app-link.',
+  },
+];
+
 export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -80,27 +134,67 @@ export default tseslint.config(
       'no-undef': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+      'no-restricted-imports': ['error', nextImports],
+      'no-restricted-syntax': ['error', noEnum],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+    },
+  },
+  {
+    files: ['apps/*/src/**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', ...appDesign],
       'no-restricted-imports': [
         'error',
         {
           paths: [
+            ...nextImports.paths,
             {
-              name: 'next',
-              message:
-                'Use AppLink from @repo/ui/lib/app-link, Image from @/components/image, and @tanstack/react-router. Flags come from @/lib/flag. See docs/agents/stack.md.',
+              name: '@tanstack/react-router',
+              importNames: ['Link'],
+              message: 'Use AppLink from @repo/ui/lib/app-link.',
             },
-            {
-              name: 'flags/next',
-              message: 'Declare flags with @/lib/flag. See docs/agents/stack.md.',
-            },
+            { name: '@repo/ui', message: 'Import a subpath: @repo/ui/components/<name>.' },
           ],
           patterns: [
+            ...nextImports.patterns,
             {
-              group: ['next/*'],
-              message:
-                'Use AppLink from @repo/ui/lib/app-link, Image from @/components/image, and @tanstack/react-router. Flags come from @/lib/flag. See docs/agents/stack.md.',
+              group: ['@radix-ui/*', 'radix-ui', '@base-ui-components/*'],
+              message: 'Primitives live in @repo/ui. Add one with `pnpm ui:add <name>`.',
             },
           ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['packages/ui/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          ...nextImports,
+          patterns: [
+            ...nextImports.patterns,
+            {
+              group: ['@/*'],
+              message:
+                '@/ resolves against the consuming app. Use a relative or @repo/ui/... import.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        noEnum,
+        {
+          selector:
+            'CallExpression[callee.object.name="vi"][callee.property.name=/^(mock|doMock)$/] > Literal[value=/^(@\\/|@repo\\/|\\.)/]',
+          message: 'Mock system boundaries (fetch, clipboard, flags SDK) only, not modules we own.',
         },
       ],
     },
@@ -117,6 +211,7 @@ export default tseslint.config(
       '**/storybook-static/**',
       '**/.source/**',
       '**/tools/**',
+      '.claude/**',
     ],
   },
 );

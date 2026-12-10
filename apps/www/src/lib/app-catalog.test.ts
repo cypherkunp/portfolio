@@ -5,6 +5,7 @@ import { getEnabledApps, getSitemapPaths, isAppEnabled } from '@/lib/app-flags';
 
 const flagValues: Record<string, boolean> = {};
 
+// eslint-disable-next-line no-restricted-syntax -- @/lib/flag wraps the flags SDK boundary
 vi.mock('@/lib/flag', () => ({
   flag: (opts: { key: string }) => async () => flagValues[opts.key] ?? false,
 }));
@@ -64,10 +65,7 @@ describe('getEnabledApps', () => {
       'feature-app-photos': false,
     });
 
-    await expect(getEnabledApps()).resolves.toEqual([
-      'inspirations',
-      'bookmarks',
-    ]);
+    await expect(getEnabledApps()).resolves.toEqual(['inspirations', 'bookmarks']);
   });
 });
 

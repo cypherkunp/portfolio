@@ -1,13 +1,13 @@
 import { publishedOnTime } from '@/lib/format-date';
 import { blog } from '@/lib/source';
 
-type Metadata = {
+interface Metadata {
   title: string;
   publishedOn: string;
   version: string;
   image?: string;
   tags: string[];
-};
+}
 
 export function getBlogPosts() {
   // Use Fumadocs source API to get all blog posts

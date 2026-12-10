@@ -127,16 +127,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Next.js stays uninstalled
+        # next-intl resolves to apps/www/src/shims; next-themes is fine.
         run: |
-          if pnpm why next | grep -q .; then
-            echo "next is installed. See docs/agents/stack.md."
-            pnpm why next
-            exit 1
-          fi
-          if compgen -G "node_modules/.pnpm/next@*" > /dev/null; then
-            echo "A next package directory is present. See docs/agents/stack.md."
-            exit 1
-          fi
+          for pkg in next next-intl; do
+            if pnpm why "$pkg" | grep -q .; then
+              echo "$pkg is installed."
+              pnpm why "$pkg"
+              exit 1
+            fi
+            if compgen -G "node_modules/.pnpm/$pkg@*" > /dev/null; then
+              echo "A $pkg package directory is present."
+              exit 1
+            fi
+          done
 
       - name: Lint
         run: pnpm lint
