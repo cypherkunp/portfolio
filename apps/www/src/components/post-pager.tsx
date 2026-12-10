@@ -3,7 +3,6 @@ import { AppLink as Link } from '@repo/ui/lib/app-link';
 import { ArrowUpRight } from 'lucide-react';
 
 import type { AdjacentPost, AdjacentPosts } from '@/lib/adjacent-posts';
-import { formatDate } from '@/lib/format-date';
 import {
   catalogArrowClassName,
   catalogRowClassName,
@@ -35,11 +34,8 @@ function PagerRow({ direction, post }: { direction: 'prev' | 'next'; post: Adjac
       <span className="w-10 shrink-0 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
         {direction}
       </span>
-      <span className="shrink-0 text-sm leading-6 text-neutral-600 tabular-nums dark:text-neutral-400">
-        {formatDate(post.publishedOn)}
-      </span>
-      <span className={`min-w-0 ${catalogTitleClassName}`}>{post.title}</span>
-      <ArrowUpRight className={catalogArrowClassName} />
+      <span className={`min-w-0 leading-6 ${catalogTitleClassName}`}>{post.title}</span>
+      <ArrowUpRight className={`mt-1 ${catalogArrowClassName}`} />
     </Link>
   );
 }

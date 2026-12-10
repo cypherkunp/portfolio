@@ -8,15 +8,15 @@ const older = { slug: 'older', title: 'Older post', publishedOn: '09-10-2026' };
 const newer = { slug: 'newer', title: 'Newer post', publishedOn: '16-10-2026' };
 
 describe('PostPager', () => {
-  it('links the newer post as next and the older post as prev, with titles and dates', async () => {
+  it('links the newer post as next and the older post as prev, with titles only', async () => {
     await renderWithRouter(<PostPager prev={older} next={newer} />, '/posts/current');
 
     const nav = screen.getByRole('navigation', { name: 'Keep reading' });
     const links = screen.getAllByRole('link');
     expect(nav).toBeInTheDocument();
     expect(links.map(link => link.getAttribute('href'))).toEqual(['/posts/newer', '/posts/older']);
-    expect(links[0]).toHaveTextContent('next16/10/26Newer post');
-    expect(links[1]).toHaveTextContent('prev09/10/26Older post');
+    expect(links[0]).toHaveTextContent('nextNewer post');
+    expect(links[1]).toHaveTextContent('prevOlder post');
   });
 
   it('renders only the side that exists', async () => {
